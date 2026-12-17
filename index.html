@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace & Sip 心靈咖啡所｜今天的情緒咖啡風味心理測驗</title>
+  <!-- 載入 Tailwind CSS 與 Noto Serif TC / Noto Sans TC 字體 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmBrown: '#6E4F3A',
+            caramelLatte: '#A47B5B',
+            oatMilk: '#EFE6DC',
+            warmPaper: '#FAF6F0',
+            deepRoast: '#2B211B',
+            sandMist: '#E3D5C5',
+            sageCalm: '#7A8471',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 自訂沉浸式動畫與大地色系質感 */
+    :root {
+      --bg-paper: #FAF6F0;
+      --bg-oat: #EFE6DC;
+      --ink-roast: #2B211B;
+      --accent-brown: #6E4F3A;
+      --accent-caramel: #A47B5B;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-roast);
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(164, 123, 91, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 86% 24%, rgba(110, 79, 58, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(239, 230, 220, 0.85) 0%, transparent 60%);
+    }
+
+    /* 細緻紙張紋理疊加 */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.26;
+      background-image: radial-gradient(rgba(43, 33, 27, 0.09) 0.65px, transparent 0.65px);
+      background-size: 18px 18px;
+    }
+
+    /* 緩慢呼吸光暈動畫 */
+    @keyframes breatheAura {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.82;
+      }
+    }
+
+    @keyframes slowFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes steamRise {
+      0% {
+        transform: translateY(6px) scaleX(0.95);
+        opacity: 0;
+      }
+      45% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-18px) scaleX(1.08);
+        opacity: 0;
+      }
+    }
+
+    .animate-breathe {
+      animation: breatheAura 7s ease-in-out infinite;
+    }
+
+    .animate-float {
+      animation: slowFloat 6s ease-in-out infinite;
+    }
+
+    .fade-enter {
+      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .steam-line {
+      animation: steamRise 3.8s ease-in-out infinite;
+    }
+
+    .steam-line:nth-child(2) {
+      animation-delay: 1.3s;
+    }
+
+    .steam-line:nth-child(3) {
+      animation-delay: 2.5s;
+    }
+
+    /* 選項卡片觸感與焦點狀態 */
+    .option-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: #6E4F3A;
+      background-color: #FFFFFF;
+      box-shadow: 0 12px 28px -10px rgba(43, 33, 27, 0.14);
+    }
+
+    .option-card:active {
+      transform: scale(0.99);
+    }
+
+    /* 溫潤按鈕樣式 */
+    .btn-primary-warm {
+      background: linear-gradient(135deg, #6E4F3A 0%, #533A29 100%);
+      color: #FAF6F0;
+      box-shadow: 0 10px 24px -8px rgba(43, 33, 27, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-primary-warm:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 28px -8px rgba(43, 33, 27, 0.42);
+    }
+
+    .btn-primary-warm:active {
+      transform: scale(0.985);
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE6DC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4AE99;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6E4F3A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-caramelLatte/25 selection:text-deepRoast">
+  <!-- 微紋理層 -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 背景柔光暈染 -->
+  <div
+    class="pointer-events-none fixed -top-28 -left-24 w-80 h-80 rounded-full bg-caramelLatte/20 blur-3xl animate-breathe z-0"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none fixed bottom-8 -right-24 w-96 h-96 rounded-full bg-warmBrown/15 blur-3xl animate-breathe z-0"
+    style="animation-delay: 3.2s;"
+    aria-hidden="true"
+  ></div>
+
+  <!-- 頂部導覽與靜心音景控制列 -->
+  <header class="relative z-20 w-full border-b border-warmBrown/12 bg-warmPaper/80 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <!-- 品牌標誌 -->
+      <button
+        type="button"
+        id="brandHomeBtn"
+        class="flex items-center gap-3 text-left group focus:outline-none rounded-xl p-1"
+        title="回到 Trace & Sip 首頁"
+      >
+        <span class="w-9 h-9 rounded-full bg-warmBrown text-warmPaper flex items-center justify-center shadow-sm group-hover:bg-deepRoast transition-colors">
+          <!-- 簡約手沖與軌跡 SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11h12a4 4 0 0 1 0 8H9a4 4 0 0 1-4-4v-4z" />
+            <path d="M17 13h1.5a2 2 0 0 1 0 4H17" />
+            <path d="M8 7c0-1.5 1.5-2 1.5-3.5" />
+            <path d="M12 7c0-1.5 1.5-2 1.5-3.5" />
+          </svg>
+        </span>
+        <div>
+          <div class="font-serif font-semibold text-sm sm:text-base tracking-wide text-deepRoast">
+            Trace &amp; Sip <span class="font-normal text-warmBrown">心靈咖啡所</span>
+          </div>
+          <div class="text-[11px] tracking-[0.14em] text-warmBrown/80 uppercase hidden sm:block">
+            Trace Your Mind, Sip Your Peace
+          </div>
+        </div>
+      </button>
+
+      <!-- 右側靜心音景切換器（預設關閉，點擊開啟） -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="soundToggleBtn"
+          aria-pressed="false"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-warmBrown/20 bg-oatMilk/75 text-deepRoast hover:bg-oatMilk hover:border-warmBrown/40 transition-all cursor-pointer"
+        >
+          <span id="soundDot" class="w-2 h-2 rounded-full bg-warmBrown/35 transition-colors"></span>
+          <svg id="soundIconOff" class="w-4 h-4 text-warmBrown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <svg id="soundIconOn" class="w-4 h-4 text-warmBrown hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span id="soundLabel">靜心音景：關</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
+    <!-- ==================== 1. 開場靜心引導區塊 ==================== -->
+    <section id="introSection" class="fade-enter">
+      <div class="rounded-3xl bg-white/75 backdrop-blur-sm border border-warmBrown/15 shadow-[0_20px_50px_-24px_rgba(43,33,27,0.22)] p-6 sm:p-11 text-center">
+        <!-- 頂部小標 -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-oatMilk text-warmBrown text-xs tracking-widest mb-6">
+          <span>@trace_and_sip.coffee</span>
+          <span class="opacity-40">•</span>
+          <span>21:00 深夜情緒梳理</span>
+        </div>
+
+        <!-- 沉浸式插畫：靜謐手沖、香氣軌跡與黑膠 -->
+        <div class="relative w-44 h-36 mx-auto mb-6 flex items-center justify-center animate-float" aria-hidden="true">
+          <svg viewBox="0 0 220 160" class="w-full h-full overflow-visible">
+            <!-- 背景溫柔光圈 -->
+            <circle cx="110" cy="88" r="56" fill="#EFE6DC" />
+            <!-- 左側黑膠唱片剪影 -->
+            <circle cx="62" cy="96" r="34" fill="#2B211B" opacity="0.9" />
+            <circle cx="62" cy="96" r="24" fill="none" stroke="#6E4F3A" stroke-width="0.9" opacity="0.6" />
+            <circle cx="62" cy="96" r="15" fill="none" stroke="#A47B5B" stroke-width="0.9" opacity="0.55" />
+            <circle cx="62" cy="96" r="10" fill="#A47B5B" />
+            <circle cx="62" cy="96" r="2.8" fill="#FAF6F0" />
+
+            <!-- 右側手沖咖啡杯 -->
+            <path d="M108 76h52v24a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22V76z" fill="#6E4F3A" />
+            <path d="M114 82h40v16a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16V82z" fill="#A47B5B" opacity="0.45" />
+            <path d="M160 84h8a11 11 0 0 1 0 22h-8" fill="none" stroke="#6E4F3A" stroke-width="4" stroke-linecap="round" />
+            <ellipse cx="134" cy="127" rx="34" ry="4.5" fill="#EFE6DC" stroke="#A47B5B" stroke-width="1.2" />
+
+            <!-- 香氣軌跡線條 -->
+            <path class="steam-line" d="M122 64c-6-10 6-18-1-29" fill="none" stroke="#6E4F3A" stroke-width="1.8" stroke-linecap="round" />
+            <path class="steam-line" d="M135 60c6-11-6-20 1-32" fill="none" stroke="#A47B5B" stroke-width="1.8" stroke-linecap="round" />
+            <path class="steam-line" d="M148 64c-5-9 5-17-1-27" fill="none" stroke="#6E4F3A" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <p class="font-serif text-xs sm:text-sm tracking-[0.22em] text-caramelLatte uppercase mb-3">
+          TRACE YOUR MIND, SIP YOUR PEACE
+        </p>
+
+        <h1 class="font-serif text-2xl sm:text-4xl font-semibold text-deepRoast leading-snug mb-4">
+          在這個太快的世界，<br class="sm:hidden" />你需要停下來的理由
+        </h1>
+
+        <p class="max-w-xl mx-auto text-sm sm:text-base text-deepRoast/80 leading-relaxed mb-7">
+          循著香氣軌跡，找回內心的平靜。無論是剛結束一整天的訊息轟炸，還是深夜裡安靜翻湧的思緒，
+          花 2 分鐘與自己誠實對話，找出專屬於你此刻的<strong class="font-medium text-warmBrown">「情緒咖啡風味」</strong>與一份溫柔的 3 分鐘靜心處方箋。
+        </p>
+
+        <!-- 呼吸引導提示框 -->
+        <div class="max-w-md mx-auto mb-8 px-4 py-3.5 rounded-2xl bg-warmPaper border border-warmBrown/15 text-xs sm:text-sm text-warmBrown flex items-center justify-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-caramelLatte animate-pulse shrink-0"></span>
+          <span>先吸氣 4 秒、輕輕吐氣 4 秒，讓肩膀從緊繃中放下一點點。</span>
+        </div>
+
+        <!-- 開始按鈕 -->
+        <div class="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            id="startQuizBtn"
+            class="btn-primary-warm w-full sm:w-auto px-8 py-4 rounded-full font-serif text-base sm:text-lg font-medium tracking-wider cursor-pointer"
+          >
+            深呼吸，開始梳理
+          </button>
+          <span class="text-xs text-deepRoast/55">
+            共 6 道情境題目・無需登入・約 2 分鐘完成
+          </span>
+        </div>
+
+        <!-- 心理安全與邊界說明 -->
+        <div class="mt-8 pt-6 border-t border-warmBrown/12 text-xs text-deepRoast/60 leading-relaxed max-w-xl mx-auto">
+          <p>
+            本體驗屬於 <strong class="font-medium text-warmBrown/90">日常情緒梳理與自我覺察</strong>，並非臨床心理治療或醫療諮商。
+            若你正經歷長時間的低潮或難以承受的情緒負荷，請溫柔地尋求專業心理師或身心科資源陪伴。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 多維度情境式測驗區塊 ==================== -->
+    <section id="quizSection" class="hidden">
+      <div class="rounded-3xl bg-white/80 backdrop-blur-sm border border-warmBrown/15 shadow-[0_20px_50px_-24px_rgba(43,33,27,0.22)] p-5 sm:p-9">
+        <!-- 頂部進度軌跡 -->
+        <div class="mb-7">
+          <div class="flex items-center justify-between text-xs sm:text-sm text-warmBrown mb-2.5">
+            <span id="questionCounter" class="font-medium tracking-wide">第 1 / 6 題・香氣初探</span>
+            <span id="progressPercent" class="text-deepRoast/65">0%</span>
+          </div>
+          <!-- 咖啡萃取進度條 -->
+          <div class="w-full h-2.5 rounded-full bg-oatMilk overflow-hidden p-0.5 border border-warmBrown/10">
+            <div
+              id="progressBar"
+              class="h-full rounded-full bg-gradient-to-r from-caramelLatte to-warmBrown transition-all duration-500 ease-out"
+              style="width: 0%;"
+            ></div>
+          </div>
+        </div>
+
+        <!-- 題目內容容器 -->
+        <div id="questionContainer" class="fade-enter">
+          <p id="questionContext" class="text-xs sm:text-sm text-caramelLatte font-medium tracking-wider mb-2">
+            情境引導
+          </p>
+          <h2 id="questionTitle" class="font-serif text-xl sm:text-2xl font-semibold text-deepRoast leading-snug mb-6">
+            題目載入中...
+          </h2>
+
+          <!-- 選項列表 -->
+          <div id="optionsList" class="space-y-3.5" role="radiogroup" aria-labelledby="questionTitle"></div>
+        </div>
+
+        <!-- 溫柔微回饋訊息列 -->
+        <div
+          id="microFeedbackBox"
+          class="mt-6 min-h-[2.75rem] px-4 py-2.5 rounded-2xl bg-oatMilk/75 border border-warmBrown/10 text-xs sm:text-sm text-warmBrown flex items-center justify-between gap-3 transition-opacity duration-300"
+        >
+          <span id="microFeedbackText" class="italic">
+            「每一次誠實看見自己的疲憊，都是替心靈留下一扇窗。」
+          </span>
+          <span class="text-[11px] text-deepRoast/45 shrink-0 hidden sm:inline">點擊選項繼續</span>
+        </div>
+
+        <!-- 底部操作列 -->
+        <div class="mt-6 pt-4 border-t border-warmBrown/10 flex items-center justify-between">
+          <button
+            type="button"
+            id="prevQuestionBtn"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm text-warmBrown hover:bg-oatMilk transition-colors disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+          >
+            <span>← 上一題</span>
+          </button>
+
+          <span class="text-[11px] sm:text-xs text-deepRoast/50">
+            可按鍵盤 1–4 選擇・Backspace 返回
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 測驗解析與今日情緒咖啡風味結果卡 ==================== -->
+    <section id="resultSection" class="hidden space-y-6">
+      <div id="resultCardWrapper" class="fade-enter rounded-3xl bg-white/85 backdrop-blur-sm border border-warmBrown/15 shadow-[0_24px_60px_-24px_rgba(43,33,27,0.25)] overflow-hidden">
+        <!-- 結果頂部橫幅 -->
+        <div id="resultHeaderBg" class="px-6 sm:px-10 pt-8 pb-7 bg-gradient-to-br from-oatMilk via-warmPaper to-sandMist/70 border-b border-warmBrown/12">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warmBrown text-warmPaper text-xs tracking-wider">
+              今日情緒咖啡風味
+            </span>
+            <span class="text-xs text-warmBrown/80 font-medium">
+              Trace &amp; Sip @trace_and_sip.coffee
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+            <!-- 風味專屬 SVG 徽章 -->
+            <div id="resultBadgeSvg" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white/85 border border-warmBrown/15 shadow-sm flex items-center justify-center shrink-0 mx-auto sm:mx-0"></div>
+
+            <div class="text-center sm:text-left">
+              <p id="resultSubtitle" class="text-xs sm:text-sm tracking-[0.14em] text-caramelLatte font-medium mb-1">
+                風味副標
+              </p>
+              <h2 id="resultTitle" class="font-serif text-2xl sm:text-3xl font-bold text-deepRoast leading-tight mb-2">
+                情緒咖啡風味名稱
+              </h2>
+              <p id="resultTagline" class="font-serif italic text-sm sm:text-base text-warmBrown">
+                「風味詩句」
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 結果主體內容 -->
+        <div class="p-6 sm:p-10 space-y-8">
+          <!-- 感官風味軌跡圖（SVG 雷達／橫條視覺） -->
+          <div class="rounded-2xl bg-warmPaper/90 border border-warmBrown/12 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
+              <h3 class="font-serif text-base sm:text-lg font-semibold text-deepRoast">
+                感官與情緒風味軌跡
+              </h3>
+              <span class="text-xs text-deepRoast/55">甜感・酸香・醇厚度・暖心度</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <!-- 左側 SVG 風味軌跡圖 -->
+              <div class="md:col-span-5 flex justify-center">
+                <svg id="flavorRadarSvg" viewBox="0 0 220 220" class="w-48 h-48 sm:w-52 sm:h-52" aria-label="風味軌跡雷達圖"></svg>
+              </div>
+
+              <!-- 右側四維度數值條 -->
+              <div id="flavorMetricsBars" class="md:col-span-7 space-y-3.5"></div>
+            </div>
+          </div>
+
+          <!-- 深度情緒解析 -->
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-deepRoast mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-warmBrown"></span>
+              <span>此刻的內在側寫</span>
+            </h3>
+            <div id="resultAnalysis" class="space-y-3.5 text-sm sm:text-base text-deepRoast/85 leading-relaxed"></div>
+          </div>
+
+          <!-- 雙欄卡片：3 分鐘情緒處方箋 & 手沖／特調風味配方卡 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- 3 分鐘情緒處方箋 -->
+            <div class="rounded-2xl bg-oatMilk/65 border border-warmBrown/15 p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="inline-block px-2.5 py-1 rounded-md bg-warmBrown/12 text-warmBrown text-xs font-medium mb-3">
+                  3 分鐘情緒處方箋
+                </div>
+                <h4 id="prescriptionTitle" class="font-serif text-lg font-semibold text-deepRoast mb-2">
+                  處方標題
+                </h4>
+                <p id="prescriptionDesc" class="text-sm text-deepRoast/80 leading-relaxed mb-4">
+                  處方步驟說明
+                </p>
+              </div>
+              <div class="pt-3 border-t border-warmBrown/12 text-xs text-warmBrown font-medium">
+                🌙 建議時段：今晚 21:00 睡前或下班換場時
+              </div>
+            </div>
+
+            <!-- 手沖／特調風味配方卡 -->
+            <div class="rounded-2xl bg-warmPaper border border-warmBrown/15 p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="inline-block px-2.5 py-1 rounded-md bg-caramelLatte/20 text-warmBrown text-xs font-medium mb-3">
+                  風味配方與五感搭配
+                </div>
+                <h4 id="recipeTitle" class="font-serif text-lg font-semibold text-deepRoast mb-2">
+                  沖煮／特調靈感
+                </h4>
+                <p id="recipeDesc" class="text-sm text-deepRoast/80 leading-relaxed mb-3">
+                  風味描述
+                </p>
+                <p id="pairingNote" class="text-xs sm:text-sm text-warmBrown/90 bg-oatMilk/55 rounded-xl p-3 leading-relaxed">
+                  搭配建議
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 分享與互動按鈕列 -->
+          <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
+            <button
+              type="button"
+              id="downloadCardBtn"
+              class="btn-primary-warm px-6 py-3.5 rounded-full text-sm font-medium tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>下載情緒配方卡圖片</span>
+            </button>
+
+            <button
+              type="button"
+              id="copyShareTextBtn"
+              class="px-5 py-3.5 rounded-full text-sm font-medium border border-warmBrown/25 bg-white text-deepRoast hover:bg-oatMilk transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-warmBrown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copyShareLabel">複製分享文案</span>
+            </button>
+
+            <button
+              type="button"
+              id="retakeQuizBtn"
+              class="px-5 py-3.5 rounded-full text-sm font-medium text-warmBrown hover:bg-oatMilk/80 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>↻ 重新梳理一次</span>
+            </button>
+          </div>
+
+          <!-- 狀態提示訊息盒 -->
+          <div
+            id="actionNoticeBox"
+            class="hidden rounded-2xl bg-oatMilk border border-warmBrown/20 px-4 py-3 text-center text-xs sm:text-sm text-deepRoast"
+            role="status"
+          ></div>
+
+          <!-- 品牌導流與社群標籤區塊 -->
+          <div class="rounded-2xl bg-deepRoast text-warmPaper p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-xs tracking-[0.18em] text-caramelLatte uppercase mb-1">
+                  TRACE YOUR MIND, SIP YOUR PEACE
+                </p>
+                <h4 class="font-serif text-lg sm:text-xl font-medium mb-1.5">
+                  把這杯情緒配方，帶回日常的慢生活裡
+                </h4>
+                <p class="text-xs sm:text-sm text-warmPaper/80 leading-relaxed">
+                  歡迎在 Instagram 限動分享你的情緒配方卡，並標記
+                  <span class="text-oatMilk font-medium">#今天你Trace了嗎</span>、
+                  <span class="text-oatMilk font-medium">#把焦慮留在咖啡裡</span>
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <a
+                  href="https://weinora.github.io/my_website/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2.5 rounded-full bg-warmPaper text-deepRoast text-xs sm:text-sm font-medium hover:bg-oatMilk transition-colors"
+                >
+                  造訪心靈咖啡所網站
+                </a>
+                <a
+                  href="https://www.instagram.com/trace_and_sip.coffee/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2.5 rounded-full border border-warmPaper/30 text-warmPaper text-xs sm:text-sm font-medium hover:bg-white/10 transition-colors"
+                >
+                  @trace_and_sip.coffee
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 邊界與學術專案聲明 -->
+          <div class="text-center text-xs text-deepRoast/60 leading-relaxed space-y-1">
+            <p>
+              日常情緒梳理提醒：本測驗僅提供生活情境反思與自我照顧靈感，不取代專業醫療或心理諮商。
+            </p>
+            <p>
+              本網頁為《品牌管理與數位行銷》課程學術專案模擬（Trace &amp; Sip 心靈咖啡所），相關活動與產品設定皆為專案企劃展示。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="relative z-10 w-full border-t border-warmBrown/10 bg-warmPaper/70 py-5 px-4 text-center text-xs text-deepRoast/60">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Trace &amp; Sip 心靈咖啡所・每一口咖啡，都是一次與自己的溫柔對話</span>
+      <span>#今天你Trace了嗎 #把焦慮留在咖啡裡</span>
+    </div>
+  </footer>
+
+  <!-- 隱藏 Canvas：用於生成可下載的「情緒配方卡」分享圖片 -->
+  <canvas id="shareCardCanvas" width="1080" height="1350" class="hidden"></canvas>
+
+  <script>
+    /**
+     * Trace & Sip 心靈咖啡所 — 今天的情緒咖啡風味心理測驗
+     * 架構包含：
+     * 1. 靜心音景控制器（Web Audio API 柔和粉紅噪音＋低頻和弦，預設關閉）
+     * 2. 6 道情境式題目與 4 款特色情緒咖啡風味定義
+     * 3. 測驗狀態機、鍵盤快捷鍵與 SVG 風味軌跡繪製
+     * 4. HTML5 Canvas 情緒配方卡圖片產生與複製分享功能
+     */
+
+    // ==================== 1. 靜心音景控制器（Web Audio API） ====================
+    const AmbientSoundEngine = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let isPlaying = false;
+      let nodes = [];
+
+      function createPinkNoiseBuffer(audioCtx) {
+        const bufferSize = audioCtx.sampleRate * 4;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.035;
+          b6 = white * 0.115926;
+        }
+        return buffer;
+      }
+
+      function start() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return false;
+
+          if (!ctx) {
+            ctx = new AudioContextClass();
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
+
+          stopNodes();
+
+          masterGain = ctx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.45, ctx.currentTime + 1.4);
+          masterGain.connect(ctx.destination);
+
+          // 柔和雨聲／木質空間底噪
+          const noiseSource = ctx.createBufferSource();
+          noiseSource.buffer = createPinkNoiseBuffer(ctx);
+          noiseSource.loop = true;
+
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.setValueAtTime(520, ctx.currentTime);
+
+          const noiseGain = ctx.createGain();
+          noiseGain.gain.setValueAtTime(0.32, ctx.currentTime);
+
+          noiseSource.connect(lowpass);
+          lowpass.connect(noiseGain);
+          noiseGain.connect(masterGain);
+          noiseSource.start();
+
+          // 溫暖低頻靜心和弦（D3 - A3 - F#4 柔和正弦波）
+          const freqs = [146.83, 220.0, 293.66];
+          const chordGain = ctx.createGain();
+          chordGain.gain.setValueAtTime(0.055, ctx.currentTime);
+          chordGain.connect(masterGain);
+
+          const oscillators = freqs.map((freq, idx) => {
+            const osc = ctx.createOscillator();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(420, ctx.currentTime);
+
+            osc.connect(filter);
+            filter.connect(chordGain);
+            osc.start();
+            return osc;
+          });
+
+          nodes = [noiseSource, ...oscillators];
+          isPlaying = true;
+          return true;
+        } catch (err) {
+          console.warn('無法啟用靜心音景：', err);
+          return false;
+        }
+      }
+
+      function stopNodes() {
+        nodes.forEach((node) => {
+          try {
+            node.stop();
+            node.disconnect();
+          } catch (_) {
+            // 忽略已停止的節點
+          }
+        });
+        nodes = [];
+      }
+
+      function stop() {
+        if (!ctx || !masterGain) {
+          isPlaying = false;
+          return;
+        }
+        try {
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+          setTimeout(() => {
+            stopNodes();
+          }, 650);
+        } catch (_) {
+          stopNodes();
+        }
+        isPlaying = false;
+      }
+
+      function toggle() {
+        if (isPlaying) {
+          stop();
+          return false;
+        } else {
+          return start();
+        }
+      }
+
+      return { toggle };
+    })();
+
+    // ==================== 2. 測驗題庫與情緒咖啡風味資料 ====================
+    // 四款風味代號：
+    // 'oat_caramel' : 焦糖海鹽燕麥拿鐵 — 卸下防備的溫柔緩衝
+    // 'peach_pour' : 耶加雪菲白桃手沖 — 撥開迷霧的清透呼吸
+    // 'dark_wood'  : 深焙黑巧木質特調 — 穩住重心的靜心錨點
+    // 'cinnamon_warm': 肉桂香草暖薑奶咖 — 擁抱疲憊的深夜知己
+
+    const QUIZ_QUESTIONS = [
+      {
+        stage: '第 1 / 6 題・下班換場',
+        context: '晚上 21:00，你剛把筆電闔上或離開喧囂街道，推開房門的那一刻。',
+        title: '回到安靜的空間後，你的身體與思緒最常呈現哪一種狀態？',
+        options: [
+          {
+            label: '像緊繃太久的琴弦，雖然停下來了，但肩膀和眉心還在微微發酸',
+            scores: { oat_caramel: 3, cinnamon_warm: 1 },
+            feedback: '你撐過了許多不需要被看見的時刻，現在可以慢慢把防備放低一點。',
+          },
+          {
+            label: '腦袋像開了二十個分頁，訊息、待辦與比較聲在耳邊嗡嗡作響',
+            scores: { peach_pour: 3, dark_wood: 1 },
+            feedback: '資訊過載的時候，不需要立刻想出所有答案，先留一點空白就很好。',
+          },
+          {
+            label: '整個人安靜下來，卻有種說不上來的空蕩或重心飄浮感',
+            scores: { dark_wood: 3, oat_caramel: 1 },
+            feedback: '當節奏突然慢下來，內心也許正在尋找一個穩穩踩住的地面。',
+          },
+          {
+            label: '眼皮很沉、心也累了，只想找個不用扮演堅強的角落窩著',
+            scores: { cinnamon_warm: 3, oat_caramel: 1 },
+            feedback: '疲憊不是軟弱，而是身體在提醒你，該被好好接住一次了。',
+          },
+        ],
+      },
+      {
+        stage: '第 2 / 6 題・腦中低語',
+        context: '夜深人靜時，有些念頭總會悄悄浮現。',
+        title: '最近最常在心裡反覆播放的，是哪一種聲音？',
+        options: [
+          {
+            label: '「我是不是做得還不夠好？如果再快一點、再周全一點就好了。」',
+            scores: { oat_caramel: 3, peach_pour: 1 },
+            feedback: '你對自己總是要求很高，但溫柔的陪伴往往比苛責更有力量。',
+          },
+          {
+            label: '「接下來到底要往哪裡走？眼前的選擇好像都霧濛濛的。」',
+            scores: { peach_pour: 3, cinnamon_warm: 1 },
+            feedback: '迷霧裡看不清遠方很正常，先看清楚腳下這一步的呼吸就好。',
+          },
+          {
+            label: '「外界變化好快，我好像需要一個不被動搖的底氣。」',
+            scores: { dark_wood: 3, peach_pour: 1 },
+            feedback: '在變動裡守住自己的節奏，本身就是一種安靜的勇氣。',
+          },
+          {
+            label: '「雖然身邊有群人，但有時候還是覺得沒有人真的懂那份累。」',
+            scores: { cinnamon_warm: 3, dark_wood: 1 },
+            feedback: '被理解的渴望很真實，今晚就先由你來聽聽自己的心聲。',
+          },
+        ],
+      },
+      {
+        stage: '第 3 / 6 題・卸下負擔',
+        context: '想像桌上放著一張空白的語錄卡，你可以寫下一件今天想暫時放下的事。',
+        title: '此刻，你最想把哪一種重量留在咖啡杯底？',
+        options: [
+          {
+            label: '勉強微笑、迎合他人期待的客套與緊繃',
+            scores: { oat_caramel: 3, cinnamon_warm: 1 },
+            feedback: '你可以偶爾不那麼體貼，把溫柔留給自己多一點。',
+          },
+          {
+            label: '刷不完的動態、焦慮比較與對未來的過度推演',
+            scores: { peach_pour: 3, dark_wood: 1 },
+            feedback: '關掉雜訊的那幾分鐘，空氣會變得清亮許多。',
+          },
+          {
+            label: '忽冷忽熱的情緒波動與被突發狀況打亂的節奏',
+            scores: { dark_wood: 3, cinnamon_warm: 1 },
+            feedback: '情緒像潮汐一樣來去，不需要急著和每一個浪花對抗。',
+          },
+          {
+            label: '獨自扛起所有責任卻不敢喊累的孤單感',
+            scores: { cinnamon_warm: 3, oat_caramel: 1 },
+            feedback: '你不需要永遠當那個最扛得住的人，允許自己靠岸休息。',
+          },
+        ],
+      },
+      {
+        stage: '第 4 / 6 題・五感安撫',
+        context: '在 Trace & Sip 的木質角落裡，光線被調暗，黑膠正緩緩轉動。',
+        title: '哪一種感官細節，最能讓你的神經慢慢鬆開？',
+        options: [
+          {
+            label: '溫熱奶泡與微鹹焦糖在舌尖化開的圓潤甜香',
+            scores: { oat_caramel: 3, cinnamon_warm: 1 },
+            feedback: '細膩而柔和的滋味，就像有人輕輕拍著你的背說沒事了。',
+          },
+          {
+            label: '推開窗戶時迎面而來的微涼空氣與清澈花果香',
+            scores: { peach_pour: 3, dark_wood: 1 },
+            feedback: '一口清爽的氣息，能幫思緒騰出呼吸的空間。',
+          },
+          {
+            label: '老木桌紋理、深色陶杯與低沉穩定的黑膠旋律',
+            scores: { dark_wood: 3, peach_pour: 1 },
+            feedback: '厚實而安定的質地，能讓飄散的心慢慢回到原點。',
+          },
+          {
+            label: '暖烘烘的香料氣息與雙手捧著熱杯時的掌心溫度',
+            scores: { cinnamon_warm: 3, oat_caramel: 1 },
+            feedback: '暖意從掌心傳遞上來，寒冷與疲憊都會被溫柔包覆。',
+          },
+        ],
+      },
+      {
+        stage: '第 5 / 6 題・關係溫度',
+        context: '如果此刻有一位懂你的陪伴者坐在對面。',
+        title: '你希望對方用什麼方式陪你度過這段安靜時光？',
+        options: [
+          {
+            label: '不急著給建議，只是溫柔點頭、聽我把委屈說完',
+            scores: { oat_caramel: 3, cinnamon_warm: 1 },
+            feedback: '被聽見本身就是一種療癒，你不需要急著解決所有問題。',
+          },
+          {
+            label: '幫我把糾結的線頭理出一個清晰的小方向，讓我不再瞎猜',
+            scores: { peach_pour: 3, dark_wood: 1 },
+            feedback: '理清一個小切口，就能讓混亂的畫面慢慢對焦。',
+          },
+          {
+            label: '安靜地各自看書或喝咖啡，彼此存在卻毫無壓力',
+            scores: { dark_wood: 3, peach_pour: 1 },
+            feedback: '無聲的陪伴也是一種深厚的默契，剛剛好不打擾。',
+          },
+          {
+            label: '像老朋友一樣端來一杯熱飲，說聲「今天辛苦了，歇會兒吧」',
+            scores: { cinnamon_warm: 3, oat_caramel: 1 },
+            feedback: '一句真誠的「辛苦了」，往往最能觸動心裡最柔軟的地方。',
+          },
+        ],
+      },
+      {
+        stage: '第 6 / 6 題・明日微光',
+        context: '在閉上眼睛迎接明天之前，你想為自己留下什麼樣的餘韻？',
+        title: '明天醒來時，你最希望心裡帶著哪一種感受出發？',
+        options: [
+          {
+            label: '對自己更寬容一點，不再用高壓逼自己往前衝',
+            scores: { oat_caramel: 3, cinnamon_warm: 1 },
+            feedback: '溫柔地對待自己，才能走得更遠、更踏實。',
+          },
+          {
+            label: '頭腦清醒、腳步輕盈，能帶著好奇心看待新的一天',
+            scores: { peach_pour: 3, dark_wood: 1 },
+            feedback: '帶著清透的眼光出發，日常裡也會有新的微光。',
+          },
+          {
+            label: '內心篤定、不被外界風吹草動輕易牽著走',
+            scores: { dark_wood: 3, peach_pour: 1 },
+            feedback: '穩住自己的中心，就是最好的防護罩。',
+          },
+          {
+            label: '感到被愛與被理解，心裡暖暖的、不再孤單',
+            scores: { cinnamon_warm: 3, oat_caramel: 1 },
+            feedback: '願這份暖意陪你走過每一個需要被擁抱的時刻。',
+          },
+        ],
+      },
+    ];
+
+    const COFFEE_FLAVORS = {
+      oat_caramel: {
+        id: 'oat_caramel',
+        name: '焦糖海鹽燕麥拿鐵',
+        subtitle: '卸下防備的溫柔緩衝・Caramel Sea Salt Oat Latte',
+        tagline: '「微鹹的清醒與焦糖的甜，替紧繃的心留下一層柔軟的緩衝。」',
+        accentColor: '#A47B5B',
+        metrics: {
+          sweetness: 82, // 甜感／撫慰
+          acidity: 28,   // 酸香／清透
+          body: 78,      // 醇厚／紮實
+          warmth: 90,    // 暖心／包覆
+        },
+        analysis: [
+          '你最近可能處於「習慣撐著」的狀態——在職場或人際互動中，總能敏銳察覺他人的需求與氣氛，卻默默把自己的疲憊往後排。海鹽像是一點誠實的提醒，讓你看見自己其實已經很努力了；焦糖與燕麥奶則像是一層不黏膩的溫柔緩衝。',
+          '這杯風味提醒你：不需要等到完全崩潰才有資格休息。允許自己在日常裡放慢半拍，把「應該」換成「我想」，你的心才能真正鬆開。',
+        ],
+        prescription: {
+          title: '3 分鐘「鬆肩與卸下盔甲」微練習',
+          desc: '坐直或靠在椅背上，吸氣時將雙肩輕輕聳向耳朵停留 2 秒，吐氣時讓肩膀自然垂落；接著在心裡默念一件今天不再勉強自己的小事，連續做 6 個呼吸循環。',
+        },
+        recipe: {
+          title: '配方靈感：中深焙濃縮 + 溫熱燕麥奶 + 一撮海鹽焦糖',
+          desc: '以中深焙咖啡豆的堅果與焦糖調性為底，倒入打發至微綿密的燕麥奶，最後在奶泡表面點綴極輕微的海鹽與焦糖醬，甜而不膩、尾韻柔和。',
+          pairing: '🎧 適合搭配：深夜低音量鋼琴或雨聲白噪音，搭配手寫紙本筆記本，不滑手機、只寫三行今天的小事。',
+        },
+      },
+      peach_pour: {
+        id: 'peach_pour',
+        name: '耶加雪菲白桃手沖',
+        subtitle: '撥開迷霧的清透呼吸・Yirgacheffe White Peach Pour-Over',
+        tagline: '「像清晨第一道穿過樹梢的光，替紛亂的思緒留出呼吸的縫隙。」',
+        accentColor: '#8C6A52',
+        metrics: {
+          sweetness: 74,
+          acidity: 88,
+          body: 46,
+          warmth: 68,
+        },
+        analysis: [
+          '你現在的內耗，往往來自於「想得太多、資訊太滿」。面對工作決策、人際互動或未來規劃時，大腦容易同時跑好幾條路線，讓人感到有些悶重與迷惘。耶加雪菲明亮的花果與白桃香氣，象徵著一種不沉重的清透感。',
+          '你不需要一次看清整座山的全貌，只要先撥開眼前一小片雲霧，看清楚此刻最真實的感受與下一步的起點，思緒就會慢慢恢復輕盈。',
+        ],
+        prescription: {
+          title: '3 分鐘「資訊斷線與感官歸零」微練習',
+          desc: '將手機螢幕朝下放在一臂之外，閉上眼睛用鼻子深深吸氣 4 秒、屏息 2 秒、緩慢吐氣 6 秒。接著睜開眼，在房間裡找出 3 個不同顏色的物件，讓視線回到當下。',
+        },
+        recipe: {
+          title: '配方靈感：淺中焙耶加雪菲・分段慢注手沖',
+          desc: '使用 90°C～92°C 熱水悶蒸 30 秒，感受細緻果香釋放，再以穩定細水柱分段注水，保留乾淨明亮的口感與白桃般的柔和尾韻。',
+          pairing: '🎧 適合搭配：清亮木吉他或環境聲景，適合在夜晚整理隔天待辦清單前，先喝一口放空。',
+        },
+      },
+      dark_wood: {
+        id: 'dark_wood',
+        name: '深焙黑巧木質特調',
+        subtitle: '穩住重心的靜心錨點・Dark Cacao & Woody Signature',
+        tagline: '「在喧囂與變動之間，為自己種下一棵安靜而紮實的樹。」',
+        accentColor: '#6E4F3A',
+        metrics: {
+          sweetness: 52,
+          acidity: 22,
+          body: 94,
+          warmth: 84,
+        },
+        analysis: [
+          '你渴望的不是華麗的安慰，而是一種「穩得住」的安全感。當外在節奏加快、情緒容易跟著起伏時，你內心深處其實很想回到一個不被打擾、有邊界也有底氣的狀態。深焙黑巧克力與木質調性，代表沉穩、內斂與自我承接。',
+          '這杯風味陪你看見自己的韌性：你比想像中更有力量去面對起伏，而真正穩定的力量，來自於先接住自己所有的情緒，再從容前行。',
+        ],
+        prescription: {
+          title: '3 分鐘「雙腳著地與重心下沉」微練習',
+          desc: '雙腳平踩在地板上，感受腳底與地面接觸的重量；想像有一股溫暖的暖棕光流從頭頂緩緩經過胸口，最後沉入腳底。每次吐氣都讓重心往下一點。',
+        },
+        recipe: {
+          title: '配方靈感：深焙單品／義式基底 + 70% 黑可可風味 + 溫潤木質尾韻',
+          desc: '萃取濃郁卻不焦苦的深焙咖啡，融入黑可可的醇厚苦甜與沉穩木質香氣，口感扎實飽滿，適合在安靜時刻細細啜飲。',
+          pairing: '🎧 適合搭配：黑膠唱片底噪或深沉大提琴樂曲，搭配一本能讓你沉浸閱讀的書或靜默坐著。',
+        },
+      },
+      cinnamon_warm: {
+        id: 'cinnamon_warm',
+        name: '肉桂香草暖薑奶咖',
+        subtitle: '擁抱疲憊的深夜知己・Cinnamon Vanilla Ginger Latte',
+        tagline: '「當世界太冷、太累的時候，讓一杯熱飲替你說一聲：辛苦了。」',
+        accentColor: '#9A6847',
+        metrics: {
+          sweetness: 76,
+          acidity: 30,
+          body: 85,
+          warmth: 96,
+        },
+        analysis: [
+          '此刻的你，可能累積了不少「沒說出口的委屈與疲憊」。在忙碌與人際角色切換之間，你或許很久沒有好好被照顧、被理解，甚至連自己都習慣用堅強掩飾脆弱。肉桂、香草與微暖薑香，像是一份不帶壓力的擁抱。',
+          '深夜 21:00 以後，不需要再表現得多成熟或獨立。允許自己把心事攤開一點，給疲憊的靈魂一個暖烘烘的避風港。',
+        ],
+        prescription: {
+          title: '3 分鐘「掌心溫度與自我擁抱」微練習',
+          desc: '先搓熱雙手直到掌心發暖，將一隻手輕輕放在胸口、另一隻手放在腹部或肩膀上，感受掌心的溫度與呼吸起伏，對自己輕聲說一句：「今天辛苦了，我可以慢慢來。」',
+        },
+        recipe: {
+          title: '配方靈感：溫熱拿鐵基底 + 肉桂粉/香草莢 + 細緻暖薑香',
+          desc: '以溫潤咖啡與熱牛奶為基底，加入淡淡香草甜香、肉桂暖意與極輕微的薑氣，喝下去從胃暖到心口，特別適合微涼的夜晚。',
+          pairing: '🎧 適合搭配：溫暖的心理學 Podcast 片段或低語系電台，窩在柔軟的抱枕旁慢慢喝完。',
+        },
+      },
+    };
+
+    // ==================== 3. 測驗狀態與 DOM 元素 ====================
+    const state = {
+      currentIndex: 0,
+      answers: Array(QUIZ_QUESTIONS.length).fill(null), // 儲存每題選擇的 optionIndex
+      currentFlavorId: 'oat_caramel',
+    };
+
+    const dom = {
+      introSection: document.getElementById('introSection'),
+      quizSection: document.getElementById('quizSection'),
+      resultSection: document.getElementById('resultSection'),
+      resultCardWrapper: document.getElementById('resultCardWrapper'),
+
+      brandHomeBtn: document.getElementById('brandHomeBtn'),
+      startQuizBtn: document.getElementById('startQuizBtn'),
+      prevQuestionBtn: document.getElementById('prevQuestionBtn'),
+      retakeQuizBtn: document.getElementById('retakeQuizBtn'),
+
+      soundToggleBtn: document.getElementById('soundToggleBtn'),
+      soundDot: document.getElementById('soundDot'),
+      soundIconOff: document.getElementById('soundIconOff'),
+      soundIconOn: document.getElementById('soundIconOn'),
+      soundLabel: document.getElementById('soundLabel'),
+
+      questionCounter: document.getElementById('questionCounter'),
+      progressPercent: document.getElementById('progressPercent'),
+      progressBar: document.getElementById('progressBar'),
+      questionContainer: document.getElementById('questionContainer'),
+      questionContext: document.getElementById('questionContext'),
+      questionTitle: document.getElementById('questionTitle'),
+      optionsList: document.getElementById('optionsList'),
+      microFeedbackText: document.getElementById('microFeedbackText'),
+
+      resultBadgeSvg: document.getElementById('resultBadgeSvg'),
+      resultSubtitle: document.getElementById('resultSubtitle'),
+      resultTitle: document.getElementById('resultTitle'),
+      resultTagline: document.getElementById('resultTagline'),
+      flavorRadarSvg: document.getElementById('flavorRadarSvg'),
+      flavorMetricsBars: document.getElementById('flavorMetricsBars'),
+      resultAnalysis: document.getElementById('resultAnalysis'),
+      prescriptionTitle: document.getElementById('prescriptionTitle'),
+      prescriptionDesc: document.getElementById('prescriptionDesc'),
+      recipeTitle: document.getElementById('recipeTitle'),
+      recipeDesc: document.getElementById('recipeDesc'),
+      pairingNote: document.getElementById('pairingNote'),
+
+      downloadCardBtn: document.getElementById('downloadCardBtn'),
+      copyShareTextBtn: document.getElementById('copyShareTextBtn'),
+      copyShareLabel: document.getElementById('copyShareLabel'),
+      actionNoticeBox: document.getElementById('actionNoticeBox'),
+      shareCardCanvas: document.getElementById('shareCardCanvas'),
+    };
+
+    // ==================== 4. 畫面切換與測驗邏輯 ====================
+    function showSection(sectionName) {
+      dom.introSection.classList.add('hidden');
+      dom.quizSection.classList.add('hidden');
+      dom.resultSection.classList.add('hidden');
+
+      if (sectionName === 'intro') {
+        dom.introSection.classList.remove('hidden');
+      } else if (sectionName === 'quiz') {
+        dom.quizSection.classList.remove('hidden');
+      } else if (sectionName === 'result') {
+        dom.resultSection.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz() {
+      state.currentIndex = 0;
+      state.answers = Array(QUIZ_QUESTIONS.length).fill(null);
+      hideNotice();
+      renderQuestion();
+      showSection('quiz');
+    }
+
+    function updateProgress() {
+      const answeredCount = state.answers.filter((a) => a !== null).length;
+      const pct = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100);
+      dom.questionCounter.textContent = QUIZ_QUESTIONS[state.currentIndex].stage;
+      dom.progressPercent.textContent = `${pct}%`;
+      dom.progressBar.style.width = `${pct}%`;
+      dom.prevQuestionBtn.disabled = state.currentIndex === 0;
+    }
+
+    function renderQuestion() {
+      const q = QUIZ_QUESTIONS[state.currentIndex];
+      updateProgress();
+
+      // 觸發淡入轉場
+      dom.questionContainer.classList.remove('fade-enter');
+      void dom.questionContainer.offsetWidth;
+      dom.questionContainer.classList.add('fade-enter');
+
+      dom.questionContext.textContent = q.context;
+      dom.questionTitle.textContent = q.title;
+      dom.optionsList.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const isSelected = state.answers[state.currentIndex] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(isSelected));
+        btn.className = `option-card w-full text-left p-4 sm:p-5 rounded-2xl border flex items-start gap-3.5 cursor-pointer ${
+          isSelected
+            ? 'border-warmBrown bg-white shadow-md ring-2 ring-warmBrown/20'
+            : 'border-warmBrown/15 bg-warmPaper/85'
+        }`;
+
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5 transition-colors ${
+            isSelected
+              ? 'bg-warmBrown text-warmPaper'
+              : 'bg-oatMilk text-warmBrown border border-warmBrown/15'
+          }">${letters[idx]}</span>
+          <span class="text-sm sm:text-base text-deepRoast leading-relaxed font-normal">${opt.label}</span>
+        `;
+
+        btn.addEventListener('click', () => selectOption(idx));
+        dom.optionsList.appendChild(btn);
+      });
+
+      // 若此題已作答，顯示該選項的微回饋；否則顯示預設靜心語句
+      if (state.answers[state.currentIndex] !== null) {
+        dom.microFeedbackText.textContent = `「${q.options[state.answers[state.currentIndex]].feedback}」`;
+      } else {
+        dom.microFeedbackText.textContent = '「每一次誠實看見自己的疲憊，都是替心靈留下一扇窗。」';
+      }
+    }
+
+    function selectOption(optionIndex) {
+      const q = QUIZ_QUESTIONS[state.currentIndex];
+      const chosen = q.options[optionIndex];
+      state.answers[state.currentIndex] = optionIndex;
+
+      // 立即更新按鈕選中視覺與微回饋
+      renderQuestion();
+      dom.microFeedbackText.textContent = `「${chosen.feedback}」`;
+
+      // 延遲一小段時間讓使用者感受到微回饋與轉場
+      setTimeout(() => {
+        if (state.currentIndex < QUIZ_QUESTIONS.length - 1) {
+          state.currentIndex += 1;
+          renderQuestion();
+        } else {
+          calculateAndShowResult();
+        }
+      }, 360);
+    }
+
+    function goPrevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    // ==================== 5. 權重計算與結果渲染 ====================
+    function calculateAndShowResult() {
+      const totals = {
+        oat_caramel: 0,
+        peach_pour: 0,
+        dark_wood: 0,
+        cinnamon_warm: 0,
+      };
+
+      // 依作答累積風味分數，並保留最後一題作答作為平手時的微調參考
+      let lastFlavorKey = 'oat_caramel';
+
+      state.answers.forEach((optIdx, qIdx) => {
+        const safeIdx = optIdx === null ? 0 : optIdx;
+        const opt = QUIZ_QUESTIONS[qIdx].options[safeIdx];
+        Object.entries(opt.scores).forEach(([flavorKey, pts]) => {
+          totals[flavorKey] = (totals[flavorKey] || 0) + pts;
+        });
+
+        // 找出該選項最高分的風味作為當題傾向
+        let bestKey = 'oat_caramel';
+        let bestVal = -1;
+        Object.entries(opt.scores).forEach(([k, v]) => {
+          if (v > bestVal) {
+            bestVal = v;
+            bestKey = k;
+          }
+        });
+        lastFlavorKey = bestKey;
+      });
+
+      const priorityOrder = ['oat_caramel', 'cinnamon_warm', 'peach_pour', 'dark_wood'];
+      let winnerKey = priorityOrder[0];
+      let highestScore = -1;
+
+      priorityOrder.forEach((key) => {
+        const tieBreaker = key === lastFlavorKey ? 0.25 : 0;
+        const effective = totals[key] + tieBreaker;
+        if (effective > highestScore) {
+          highestScore = effective;
+          winnerKey = key;
+        }
+      });
+
+      state.currentFlavorId = winnerKey;
+      renderResult(COFFEE_FLAVORS[winnerKey]);
+      showSection('result');
+
+      dom.resultCardWrapper.classList.remove('fade-enter');
+      void dom.resultCardWrapper.offsetWidth;
+      dom.resultCardWrapper.classList.add('fade-enter');
+    }
+
+    function getFlavorBadgeSvg(flavorId) {
+      const icons = {
+        oat_caramel: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+            <circle cx="40" cy="40" r="32" fill="#EFE6DC" />
+            <path d="M22 34h32v14a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14V34z" fill="#6E4F3A" />
+            <path d="M54 37h5a7 7 0 0 1 0 14h-5" stroke="#6E4F3A" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M26 34c3-5 11-5 14 0s11 5 14 0" stroke="#FAF6F0" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="38" cy="21" r="2.2" fill="#A47B5B" />
+          </svg>
+        `,
+        peach_pour: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+            <circle cx="40" cy="40" r="32" fill="#EFE6DC" />
+            <path d="M25 24h30l-11 22v12h-8V46L25 24z" stroke="#6E4F3A" stroke-width="2.6" stroke-linejoin="round" fill="#FFFFFF" />
+            <path d="M40 15v5M29 18l2 3M51 18l-2 3" stroke="#A47B5B" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M36 52h8" stroke="#A47B5B" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        `,
+        dark_wood: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+            <circle cx="40" cy="40" r="32" fill="#EFE6DC" />
+            <rect x="23" y="25" width="34" height="32" rx="8" fill="#2B211B" />
+            <path d="M31 41h18M40 32v18" stroke="#EFE6DC" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+            <circle cx="40" cy="41" r="7" stroke="#A47B5B" stroke-width="2.4" />
+          </svg>
+        `,
+        cinnamon_warm: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+            <circle cx="40" cy="40" r="32" fill="#EFE6DC" />
+            <path d="M24 36h28v13a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12V36z" fill="#6E4F3A" />
+            <path d="M52 39h5a6 6 0 0 1 0 12h-5" stroke="#6E4F3A" stroke-width="3" stroke-linecap="round" />
+            <path d="M32 28c0-5 5-6 5-11M44 28c0-5 5-6 5-11" stroke="#A47B5B" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        `,
+      };
+      return icons[flavorId] || icons.oat_caramel;
+    }
+
+    function renderFlavorRadarAndBars(metrics) {
+      const dims = [
+        { key: 'sweetness', label: '甜感撫慰', value: metrics.sweetness },
+        { key: 'acidity', label: '清透酸香', value: metrics.acidity },
+        { key: 'body', label: '醇厚紮實', value: metrics.body },
+        { key: 'warmth', label: '暖心包覆', value: metrics.warmth },
+      ];
+
+      // 繪製四軸鑽石雷達圖（中心 110, 110，最大半徑 74）
+      const cx = 110;
+      const cy = 110;
+      const maxR = 74;
+
+      // 四個軸向角度：上(0°), 右(90°), 下(180°), 左(270°)
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+      function pointAt(angle, ratio) {
+        const r = maxR * ratio;
+        return {
+          x: cx + Math.cos(angle) * r,
+          y: cy + Math.sin(angle) * r,
+        };
+      }
+
+      const outerPts = angles.map((a) => pointAt(a, 1));
+      const midPts = angles.map((a) => pointAt(a, 0.5));
+      const valPts = dims.map((d, i) => pointAt(angles[i], d.value / 100));
+
+      const toPoly = (pts) => pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+      dom.flavorRadarSvg.innerHTML = `
+        <polygon points="${toPoly(outerPts)}" fill="#FFFFFF" stroke="#D5C4B2" stroke-width="1.4" />
+        <polygon points="${toPoly(midPts)}" fill="none" stroke="#E3D5C5" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="${cx}" y1="${cy - maxR}" x2="${cx}" y2="${cy + maxR}" stroke="#E3D5C5" stroke-width="1" />
+        <line x1="${cx - maxR}" y1="${cy}" x2="${cx + maxR}" y2="${cy}" stroke="#E3D5C5" stroke-width="1" />
+        <polygon points="${toPoly(valPts)}" fill="rgba(110, 79, 58, 0.24)" stroke="#6E4F3A" stroke-width="2.2" />
+        ${valPts
+          .map(
+            (p) =>
+              `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#6E4F3A" stroke="#FAF6F0" stroke-width="1.5" />`
+          )
+          .join('')}
+        <text x="${cx}" y="22" text-anchor="middle" font-size="11" fill="#2B211B" font-family="Noto Sans TC, sans-serif">甜感撫慰</text>
+        <text x="204" y="${cy + 4}" text-anchor="end" font-size="11" fill="#2B211B" font-family="Noto Sans TC, sans-serif">清透酸香</text>
+        <text x="${cx}" y="206" text-anchor="middle" font-size="11" fill="#2B211B" font-family="Noto Sans TC, sans-serif">醇厚紮實</text>
+        <text x="16" y="${cy + 4}" text-anchor="start" font-size="11" fill="#2B211B" font-family="Noto Sans TC, sans-serif">暖心包覆</text>
+      `;
+
+      // 繪製右側進度條
+      dom.flavorMetricsBars.innerHTML = dims
+        .map(
+          (d) => `
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <span class="text-deepRoast font-medium">${d.label}</span>
+              <span class="text-warmBrown font-semibold">${d.value}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-oatMilk overflow-hidden">
+              <div
+                class="h-full rounded-full bg-gradient-to-r from-caramelLatte to-warmBrown transition-all duration-700"
+                style="width: ${d.value}%;"
+              ></div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderResult(flavor) {
+      dom.resultBadgeSvg.innerHTML = getFlavorBadgeSvg(flavor.id);
+      dom.resultSubtitle.textContent = flavor.subtitle;
+      dom.resultTitle.textContent = flavor.name;
+      dom.resultTagline.textContent = flavor.tagline;
+
+      renderFlavorRadarAndBars(flavor.metrics);
+
+      dom.resultAnalysis.innerHTML = flavor.analysis
+        .map((para) => `<p>${para}</p>`)
+        .join('');
+
+      dom.prescriptionTitle.textContent = flavor.prescription.title;
+      dom.prescriptionDesc.textContent = flavor.prescription.desc;
+
+      dom.recipeTitle.textContent = flavor.recipe.title;
+      dom.recipeDesc.textContent = flavor.recipe.desc;
+      dom.pairingNote.textContent = flavor.recipe.pairing;
+    }
+
+    // ==================== 6. 分享文案複製與 Canvas 配方卡圖片下載 ====================
+    function showNotice(message) {
+      dom.actionNoticeBox.textContent = message;
+      dom.actionNoticeBox.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      dom.actionNoticeBox.classList.add('hidden');
+      dom.actionNoticeBox.textContent = '';
+    }
+
+    function getShareText() {
+      const flavor = COFFEE_FLAVORS[state.currentFlavorId];
+      return [
+        `☕ Trace & Sip 心靈咖啡所｜今天的情緒咖啡風味`,
+        `我的風味是：【${flavor.name}】`,
+        `${flavor.tagline}`,
+        `🌿 3 分鐘情緒處方箋：${flavor.prescription.title}`,
+        `#今天你Trace了嗎 #把焦慮留在咖啡裡 @trace_and_sip.coffee`,
+      ].join('\n');
+    }
+
+    function copyShareText() {
+      const text = getShareText();
+
+      // 優先使用 execCommand 相容 iframe 環境，並以 clipboard API 作為補充
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        if (ok) {
+          dom.copyShareLabel.textContent = '已複製分享文案';
+          showNotice('已複製你的情緒咖啡風味文案，可以直接貼到 Instagram 限動或貼文分享！');
+          setTimeout(() => {
+            dom.copyShareLabel.textContent = '複製分享文案';
+          }, 2400);
+          return;
+        }
+      } catch (_) {
+        // 退回下方處理
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            dom.copyShareLabel.textContent = '已複製分享文案';
+            showNotice('已複製你的情緒咖啡風味文案！');
+            setTimeout(() => {
+              dom.copyShareLabel.textContent = '複製分享文案';
+            }, 2400);
+          })
+          .catch(() => {
+            showNotice('目前環境限制自動複製，你仍可手動選取頁面內容分享。');
+          });
+      } else {
+        showNotice('目前環境限制自動複製，你仍可手動選取頁面內容分享。');
+      }
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const chars = Array.from(text);
+      let line = '';
+      let currentY = y;
+
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && line !== '') {
+          ctx.fillText(line, x, currentY);
+          line = chars[i];
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, currentY);
+        currentY += lineHeight;
+      }
+      return currentY;
+    }
+
+    function downloadShareCardImage() {
+      const flavor = COFFEE_FLAVORS[state.currentFlavorId];
+      const canvas = dom.shareCardCanvas;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // 背景暖紙與漸層
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#FAF6F0');
+      bgGrad.addColorStop(0.55, '#EFE6DC');
+      bgGrad.addColorStop(1, '#E3D5C5');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 外框與內卡
+      ctx.strokeStyle = 'rgba(110, 79, 58, 0.25)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(44, 44, W - 88, H - 88);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.beginPath();
+      ctx.roundRect(76, 76, W - 152, H - 152, 36);
+      ctx.fill();
+
+      // 頂部品牌字樣
+      ctx.fillStyle = '#6E4F3A';
+      ctx.font = '600 28px "Noto Serif TC", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('TRACE & SIP 心靈咖啡所', W / 2, 152);
+
+      ctx.fillStyle = '#A47B5B';
+      ctx.font = '400 18px "Noto Sans TC", sans-serif';
+      ctx.fillText('TRACE YOUR MIND, SIP YOUR PEACE  •  @trace_and_sip.coffee', W / 2, 192);
+
+      // 分隔線
+      ctx.strokeStyle = 'rgba(110, 79, 58, 0.18)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(150, 226);
+      ctx.lineTo(W - 150, 226);
+      ctx.stroke();
+
+      // 標籤
+      ctx.fillStyle = '#6E4F3A';
+      ctx.font = '500 22px "Noto Sans TC", sans-serif';
+      ctx.fillText('今日情緒咖啡風味', W / 2, 282);
+
+      // 風味主標題
+      ctx.fillStyle = '#2B211B';
+      ctx.font = '700 52px "Noto Serif TC", serif';
+      let nextY = drawWrappedText(ctx, flavor.name, W / 2, 355, W - 220, 66);
+
+      // 副標
+      ctx.fillStyle = '#A47B5B';
+      ctx.font = '500 23px "Noto Sans TC", sans-serif';
+      nextY = drawWrappedText(ctx, flavor.subtitle, W / 2, nextY + 8, W - 240, 34);
+
+      // 風味詩句
+      ctx.fillStyle = '#6E4F3A';
+      ctx.font = 'italic 26px "Noto Serif TC", serif';
+      nextY = drawWrappedText(ctx, flavor.tagline, W / 2, nextY + 26, W - 240, 40);
+
+      // 處方箋區塊
+      const boxY = Math.max(nextY + 34, 590);
+      ctx.fillStyle = '#EFE6DC';
+      ctx.beginPath();
+      ctx.roundRect(130, boxY, W - 260, 340, 24);
+      ctx.fill();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#6E4F3A';
+      ctx.font = '600 22px "Noto Sans TC", sans-serif';
+      ctx.fillText('3 分鐘情緒處方箋', 170, boxY + 52);
+
+      ctx.fillStyle = '#2B211B';
+      ctx.font = '600 28px "Noto Serif TC", serif';
+      const presTitleEnd = drawWrappedText(
+        ctx,
+        flavor.prescription.title,
+        170,
+        boxY + 94,
+        W - 340,
+        38
+      );
+
+      ctx.fillStyle = 'rgba(43, 33, 27, 0.85)';
+      ctx.font = '400 22px "Noto Sans TC", sans-serif';
+      drawWrappedText(
+        ctx,
+        flavor.prescription.desc,
+        170,
+        presTitleEnd + 10,
+        W - 340,
+        34
+      );
+
+      // 底部標籤
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#6E4F3A';
+      ctx.font = '500 24px "Noto Sans TC", sans-serif';
+      ctx.fillText('#今天你Trace了嗎   #把焦慮留在咖啡裡', W / 2, H - 156);
+
+      ctx.fillStyle = 'rgba(43, 33, 27, 0.55)';
+      ctx.font = '400 17px "Noto Sans TC", sans-serif';
+      ctx.fillText('日常情緒梳理體驗・循著香氣軌跡，找回內心的平靜', W / 2, H - 116);
+
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `TraceAndSip-${flavor.id}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showNotice(`已為你生成「${flavor.name}」情緒配方卡圖片並開始下載！`);
+      } catch (err) {
+        console.error('匯出圖片失敗：', err);
+        showNotice('無法直接下載圖片，你仍可使用「複製分享文案」分享你的風味結果。');
+      }
+    }
+
+    // ==================== 7. 事件繫結與鍵盤支援 ====================
+    dom.startQuizBtn.addEventListener('click', startQuiz);
+    dom.prevQuestionBtn.addEventListener('click', goPrevQuestion);
+    dom.retakeQuizBtn.addEventListener('click', startQuiz);
+
+    dom.brandHomeBtn.addEventListener('click', () => {
+      hideNotice();
+      showSection('intro');
+    });
+
+    dom.soundToggleBtn.addEventListener('click', () => {
+      const active = AmbientSoundEngine.toggle();
+      dom.soundToggleBtn.setAttribute('aria-pressed', String(active));
+      if (active) {
+        dom.soundDot.classList.remove('bg-warmBrown/35');
+        dom.soundDot.classList.add('bg-sageCalm', 'animate-pulse');
+        dom.soundIconOff.classList.add('hidden');
+        dom.soundIconOn.classList.remove('hidden');
+        dom.soundLabel.textContent = '靜心音景：開';
+      } else {
+        dom.soundDot.classList.add('bg-warmBrown/35');
+        dom.soundDot.classList.remove('bg-sageCalm', 'animate-pulse');
+        dom.soundIconOff.classList.remove('hidden');
+        dom.soundIconOn.classList.add('hidden');
+        dom.soundLabel.textContent = '靜心音景：關';
+      }
+    });
+
+    dom.copyShareTextBtn.addEventListener('click', copyShareText);
+    dom.downloadCardBtn.addEventListener('click', downloadShareCardImage);
+
+    // 支援鍵盤 1-4 作答與 Backspace 返回上一題
+    document.addEventListener('keydown', (e) => {
+      if (dom.quizSection.classList.contains('hidden')) return;
+
+      const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (Object.prototype.hasOwnProperty.call(keyMap, e.key)) {
+        e.preventDefault();
+        selectOption(keyMap[e.key]);
+      } else if (e.key === 'Backspace' && state.currentIndex > 0) {
+        e.preventDefault();
+        goPrevQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
